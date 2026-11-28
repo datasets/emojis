@@ -106,7 +106,7 @@ def download_data(source: str, in_path: str) -> None:
     base_dir = os.path.dirname(in_path)
     if not os.path.exists(base_dir):
         os.mkdir(base_dir)
-    http = urllib3.PoolManager()
+    http = urllib3.PoolManager(headers={"User-Agent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)"})
     resp = http.request("GET", source, preload_content=False)
     with open(in_path, "wb") as out:
         out.write(resp.data)
