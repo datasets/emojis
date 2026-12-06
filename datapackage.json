@@ -1,5 +1,4 @@
 {
-  "upkeep": {"mode": "living", "refresh": "annual", "workflow": ".github/workflows/actions.yml"},
   "bytes": 562739,
   "count_of_rows": 5244,
   "descriptor": "List of emojis available from the Unicode Consortium. More information can be found in the Unicode® Technical Standard #51.",
