@@ -2,6 +2,8 @@
 
 List of emojis available from the Unicode Consortium. More information can be found in the [Unicode® Technical Standard #51](https://unicode.org/reports/tr51/).
 
+The data is updated annually, when Unicode publishes a new emoji version (the job checks weekly). The current data is Unicode Emoji 18.0 (emoji-test.txt dated 2026-04-30).
+
 # Data
 
 The data comes from [this directory at Unicode.org](https://unicode.org/Public/emoji/latest/) as a set of plain text files.

@@ -89,5 +89,11 @@
       "title": "UTS #51 Unicode Emoji"
     }
   ],
-  "title": "UTS #51 Unicode Emoji"
+  "title": "UTS #51 Unicode Emoji",
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/actions.yml"
+  },
+  "status": "monitored"
 }

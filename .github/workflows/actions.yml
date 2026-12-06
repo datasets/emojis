@@ -2,7 +2,7 @@ name: Auto Update & Deploy
 
 on:
   schedule:
-    - cron: '0 1 * * *'  # Runs daily at 1 AM UTC
+    - cron: '0 1 * * 1'  # Runs weekly (Mondays, 1 AM UTC); Unicode publishes emoji data about once a year
   push:
     branches:
       - main
@@ -29,18 +29,17 @@ jobs:
       - name: Process Data
         run: python scripts/process.py
 
-      - name: Commit changes
+      - uses: datasets/datapressr/.github/actions/data-gate@main
+
+      - name: Commit and push changes
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add -A
-          git commit --allow-empty -m "Auto-update of the data packages"
-
-      - name: Pull latest changes
-        run: git pull --rebase origin main
-
-      - name: Push changes
-        uses: ad-m/github-push-action@v0.8.0
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          branch: main
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Auto-update of the data packages"
+            git pull --rebase origin main
+            git push origin main
+          fi
