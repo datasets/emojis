@@ -1,7 +1,6 @@
 {
   "bytes": 562739,
   "count_of_rows": 5244,
-  "descriptor": "List of emojis available from the Unicode Consortium. More information can be found in the Unicode® Technical Standard #51.",
   "hash": "51352e4fd8df6e88b9be046dbb5dad6f",
   "keywords": [
     "unicode",
@@ -89,5 +88,65 @@
       "title": "UTS #51 Unicode Emoji"
     }
   ],
-  "title": "UTS #51 Unicode Emoji"
+  "title": "Unicode Emoji List",
+  "description": "Unicode lists almost 4,000 emojis, and more than half of them are skin-tone versions of people and hands. Every emoji with its code point, name, group and the Unicode version that added it, from the Unicode Consortium's official emoji list.",
+  "views": [
+    {
+      "name": "emojis-by-group",
+      "title": "Three in five emojis are people or body parts, thanks to skin tones",
+      "description": "Number of emojis in each Unicode group, counting each skin-tone version separately (fully qualified emojis only).",
+      "resources": [
+        "emojis"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "filter": "datum.Status == 'fully-qualified'"
+          },
+          {
+            "calculate": "datum.Group == 'People-Body' ? 'People and body' : datum.Group == 'Flags' ? 'Flags' : datum.Group == 'Objects' ? 'Objects' : datum.Group == 'Symbols' ? 'Symbols' : datum.Group == 'Travel-Places' ? 'Travel and places' : datum.Group == 'Smileys-Emotion' ? 'Smileys and emotion' : datum.Group == 'Animals-Nature' ? 'Animals and nature' : datum.Group == 'Food-Drink' ? 'Food and drink' : datum.Group == 'Activities' ? 'Activities' : datum.Group",
+            "as": "group"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "y": {
+            "field": "group",
+            "type": "nominal",
+            "sort": "-x",
+            "axis": {
+              "title": null
+            }
+          },
+          "x": {
+            "aggregate": "count",
+            "type": "quantitative",
+            "axis": {
+              "title": "Emojis",
+              "grid": true,
+              "tickCount": 5
+            }
+          },
+          "tooltip": [
+            {
+              "field": "group",
+              "type": "nominal",
+              "title": "Group"
+            },
+            {
+              "aggregate": "count",
+              "type": "quantitative",
+              "title": "Emojis"
+            }
+          ]
+        }
+      }
+    }
+  ]
 }

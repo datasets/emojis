@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/emojis"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-List of emojis available from the Unicode Consortium. More information can be found in the [Unicode® Technical Standard #51](https://unicode.org/reports/tr51/).
+Unicode lists almost 4,000 emojis, and more than half of them are skin-tone versions of people and hands. Every emoji with its code point, name, group and the Unicode version that added it, from the Unicode Consortium's official emoji list. More information is in the [Unicode® Technical Standard #51](https://unicode.org/reports/tr51/).
 
 The data is updated annually, when Unicode publishes a new emoji version (the job checks weekly). The current data is Unicode Emoji 18.0 (emoji-test.txt dated 2026-04-30).
 

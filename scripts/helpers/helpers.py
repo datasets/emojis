@@ -4,6 +4,7 @@ Helper functions to go with process.py
 # Standard library imports
 from operator import itemgetter
 import csv
+import json
 import os
 import re
 import string
@@ -265,15 +266,17 @@ def parse_file(in_path: str, regex_dict: dict) -> list:
     return data
 
 
+PAGE_META = json.load(
+    open(os.path.join(os.path.dirname(__file__), "..", "page.json"), encoding="utf-8")
+)
+
+
 def generate_package():
     package_flow = Flow(
         add_metadata(
             name="unicode-emojis",
-            title="UTS #51 Unicode Emoji",
-            descriptor=(
-                "List of emojis available from the Unicode Consortium. "
-                "More information can be found in the Unicode® Technical Standard #51."
-            ),
+            # Page title, description and charts live in scripts/page.json
+            **PAGE_META,
             sources=[
                 {
                     "name": "unicode-emoji",
