@@ -1,10 +1,4 @@
 {
-  "upkeep": {
-    "mode": "living",
-    "refresh": "annual",
-    "workflow": ".github/workflows/actions.yml",
-    "note": "Checked weekly; Unicode publishes a new emoji version about once a year (Emoji 18.0, April 2026)"
-  },
   "bytes": 562739,
   "count_of_rows": 5244,
   "description": "Unicode lists almost 4,000 emojis, and more than half of them are skin-tone versions of people and hands. Every emoji with its code point, name, group and the Unicode version that added it, from the Unicode Consortium's official emoji list.",
