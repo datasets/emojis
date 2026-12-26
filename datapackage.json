@@ -1,8 +1,8 @@
 {
-  "bytes": 562739,
+  "bytes": 569265,
   "count_of_rows": 5244,
   "description": "Unicode lists almost 4,000 emojis, and more than half of them are skin-tone versions of people and hands. Every emoji with its code point, name, group and the Unicode version that added it, from the Unicode Consortium's official emoji list.",
-  "hash": "e6f575461cf3ca072382bcf687e7e37f",
+  "hash": "c3ead84f84cb289f551c3d41a7b08a34",
   "keywords": [
     "unicode",
     "emojis",
@@ -22,7 +22,7 @@
   "profile": "data-package",
   "resources": [
     {
-      "bytes": 562739,
+      "bytes": 569265,
       "dialect": {
         "caseSensitiveHeader": false,
         "delimiter": ",",
@@ -34,7 +34,7 @@
       },
       "encoding": "utf-8",
       "format": "csv",
-      "hash": "a89aafcc1bf23e4a38b638b213822534",
+      "hash": "96fa8027f301af78689bf4b9217c879f",
       "name": "emojis",
       "path": "emojis.csv",
       "profile": "tabular-data-resource",
