@@ -70,7 +70,7 @@ def write_row(group: dict, writer) -> None:
 def sort_data(out_path: str, csv_columns: list) -> None:
     """Take a `str` as filepath to a CSV and sort the data
     based on the first column in `csv_columns`."""
-    with open(out_path) as csvfile:
+    with open(out_path, encoding="utf-8") as csvfile:
         reader = csv.reader(csvfile)
         rows = list(reader)
 
@@ -78,7 +78,7 @@ def sort_data(out_path: str, csv_columns: list) -> None:
     rows = sorted(rows[1:], key=itemgetter(0),)
 
     # save data
-    writer = csv.writer(open(out_path, "w"), lineterminator="\n")
+    writer = csv.writer(open(out_path, "w", encoding="utf-8"), lineterminator="\n")
     writer.writerow(csv_columns)
     writer.writerows(rows)
 
@@ -88,7 +88,7 @@ def dict_to_csv(
 ) -> None:
     """Convert Python dict to CSV format and write content to file."""
     try:
-        with open(process_path, "w") as csvfile:
+        with open(process_path, "w", encoding="utf-8") as csvfile:
             writer = csv.DictWriter(csvfile, fieldnames=csv_columns)
             writer.writeheader()
             for group in data:
@@ -143,7 +143,11 @@ def clean_data(field: str, field_type: str = None) -> str:
             if char in string.digits + string.ascii_letters + "-":
                 result += char
 
-    if field_type in ["code_point", "name"]:
+    if field_type == "name":
+        # Keep names as Unicode writes them: accents and punctuation matter (piñata, "flag: Côte d’Ivoire").
+        result = field
+
+    if field_type == "code_point":
         for char in field:
             if char in string.digits + string.ascii_letters + " " + "-":
                 result += char
@@ -214,7 +218,7 @@ def parse_file(in_path: str, regex_dict: dict) -> list:
 
     data = []  # collect useful data
 
-    with open(in_path) as infile:
+    with open(in_path, encoding="utf-8") as infile:
         line = infile.readline()
         while line:
             # at each line check for a match with a Regex

@@ -8,6 +8,8 @@ The data is updated annually, when Unicode publishes a new emoji version (the jo
 
 The data comes from [this directory at Unicode.org](https://unicode.org/Public/emoji/latest/) as a set of plain text files.
 
+One row per emoji and spelling variant (`Status` says whether it is the full form). `Section` is the emoji version that added it, for example E0.6 or E13.0. Names are exactly as Unicode writes them; until December 2026 accents and punctuation were missing ("piata" for "piñata").
+
 
 # Sources
 
