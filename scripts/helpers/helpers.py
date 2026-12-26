@@ -278,7 +278,7 @@ PAGE_META = json.load(
 def generate_package():
     package_flow = Flow(
         add_metadata(
-            name="unicode-emojis",
+            name="emojis",
             # Page title, description and charts live in scripts/page.json
             **PAGE_META,
             sources=[
